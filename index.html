@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Lead Magnet & Inbound Funnel System — Limited Launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --li-blue: #0A66C2;
+  --li-blue-dark: #004182;
+  --li-blue-deeper: #00264D;
+  --li-blue-light: #70B5F9;
+  --li-blue-pale: #D0E8FF;
+  --li-bg: #F3F6F8;
+  --li-card: #FFFFFF;
+  --li-text: #191919;
+  --li-text-secondary: #666666;
+  --li-border: #E0E0E0;
+  --li-green: #057642;
+  --li-green-light: #E8F5E9;
+  --li-gold: #E7A33E;
+  --li-red: #CC1016;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(10,102,194,0.15);
+  --font: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--li-bg);
+  color: var(--li-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── TOP BANNER ── */
+.top-banner {
+  background: linear-gradient(90deg, var(--li-blue-deeper), var(--li-blue-dark));
+  color: white;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.top-banner .fire { font-size: 16px; }
+.top-banner .countdown {
+  background: rgba(255,255,255,0.15);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.top-banner .spots {
+  background: var(--li-red);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* ── NAV ── */
+.navbar {
+  background: white;
+  border-bottom: 1px solid var(--li-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 40px;
+  z-index: 999;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--li-blue);
+  text-decoration: none;
+}
+.nav-brand svg { flex-shrink: 0; }
+.nav-cta {
+  background: var(--li-blue);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 24px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.nav-cta:hover { background: var(--li-blue-dark); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+
+/* ── HERO ── */
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 60px 24px 40px;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--li-blue-pale);
+  color: var(--li-blue-dark);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--li-text);
+}
+.hero h1 span { color: var(--li-blue); }
+.hero p {
+  font-size: 18px;
+  color: var(--li-text-secondary);
+  max-width: 650px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+.hero-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--li-green-light);
+  color: var(--li-green);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+.hero-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.hero-price .old {
+  font-size: 28px;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+.hero-price .new {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--li-blue);
+}
+.hero-price .save {
+  background: var(--li-green);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--li-blue), var(--li-blue-dark));
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 18px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(10,102,194,0.35);
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(10,102,194,0.45);
+}
+.cta-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--li-blue);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 24px;
+  text-decoration: none;
+  border: 2px solid var(--li-blue);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 12px;
+}
+.cta-btn-secondary:hover { background: var(--li-blue-pale); }
+
+.payment-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* ── SOCIAL PROOF AVATARS ── */
+.social-proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.avatar-stack {
+  display: flex;
+}
+.avatar-stack .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: white;
+}
+.avatar-stack .avatar:first-child { margin-left: 0; }
+.avatar-stack .a1 { background: var(--li-blue); }
+.avatar-stack .a2 { background: #7C3AED; }
+.avatar-stack .a3 { background: var(--li-green); }
+.avatar-stack .a4 { background: var(--li-gold); }
+.avatar-stack .a5 { background: #E11D48; }
+.social-proof-text {
+  font-size: 14px;
+  color: var(--li-text-secondary);
+  font-weight: 600;
+}
+.social-proof-text strong { color: var(--li-text); }
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+.stat-card {
+  background: white;
+  border: 1px solid var(--li-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.stat-card .num {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--li-blue);
+}
+.stat-card .label {
+  font-size: 13px;
+  color: var(--li-text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ── TERMINAL DEMO ── */
+.terminal-section {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+}
+.terminal {
+  background: #1B1F23;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.terminal-bar {
+  background: #2D333B;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.terminal-dot.r { background: #FF5F57; }
+.terminal-dot.y { background: #FEBC2E; }
+.terminal-dot.g { background: #28C840; }
+.terminal-title {
+  color: #8B949E;
+  font-size: 13px;
+  font-family: var(--mono);
+  margin-left: 8px;
+}
+.terminal-body {
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.terminal-line { margin-bottom: 8px; }
+.terminal-prompt { color: var(--li-blue-light); }
+.terminal-cmd { color: #E6EDF3; }
+.terminal-ok { color: #3FB950; }
+
+/* ── LOGOS ── */
+.logos-section {
+  text-align: center;
+  padding: 30px 24px;
+  color: var(--li-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  opacity: 0.5;
+}
+.logo-item {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--li-text);
+  letter-spacing: -0.5px;
+}
+
+/* ── SECTION HEADERS ── */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--li-blue);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.section h2 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+.section h2 span { color: var(--li-blue); }
+.section-sub {
+  text-align: center;
+  color: var(--li-text-secondary);
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+/* ── COMPARISON ── */
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.comp-card {
+  background: white;
+  border: 1px solid var(--li-border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.comp-card.negative { border-left: 4px solid #ccc; }
+.comp-card.positive { border-left: 4px solid var(--li-blue); background: linear-gradient(135deg, #F0F7FF, white); }
+.comp-card.highlight { border-left: 4px solid var(--li-green); background: linear-gradient(135deg, var(--li-green-light), white); }
+.comp-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.comp-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.comp-card p {
+  font-size: 14px;
+  color: var(--li-text-secondary);
+}
+
+/* ── FEATURE GRID ── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.feature-card {
+  background: white;
+  border: 1px solid var(--li-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.2s;
+}
+.feature-card:hover {
+  border-color: var(--li-blue);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.feature-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.feature-card p {
+  font-size: 14px;
+  color: var(--li-text-secondary);
+  margin-bottom: 8px;
+}
+.feature-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--li-blue);
+}
+
+/* ── STEPS ── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.step-card {
+  text-align: center;
+  padding: 20px;
+}
+.step-num {
+  width: 48px;
+  height: 48px;
+  background: var(--li-blue);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  margin: 0 auto 16px;
+}
+.step-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.step-card p {
+  font-size: 14px;
+  color: var(--li-text-secondary);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.testimonial-card {
+  background: white;
+  border: 1px solid var(--li-border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.stars {
+  color: var(--li-gold);
+  font-size: 16px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+.testimonial-card blockquote {
+  font-size: 15px;
+  color: var(--li-text);
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--li-blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+.testimonial-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+.testimonial-role {
+  font-size: 12px;
+  color: var(--li-text-secondary);
+}
+
+/* ── SKILL PREVIEW ── */
+.preview-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+.preview-card {
+  background: #1B1F23;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.preview-label {
+  background: var(--li-blue);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.preview-body {
+  padding: 16px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.preview-cmd { color: var(--li-blue-light); }
+.preview-out { color: #3FB950; margin-top: 6px; }
+
+/* ── FREE RESOURCES ── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.resource-card {
+  background: white;
+  border: 1px solid var(--li-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+  cursor: default;
+}
+.resource-card:hover {
+  border-color: var(--li-blue);
+  box-shadow: var(--shadow);
+}
+.resource-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--li-blue-pale);
+  color: var(--li-blue);
+  margin-bottom: 12px;
+}
+.resource-icon { font-size: 24px; margin-bottom: 8px; }
+.resource-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.resource-card p {
+  font-size: 13px;
+  color: var(--li-text-secondary);
+  line-height: 1.5;
+}
+
+/* ── PRICING ── */
+.pricing-section {
+  background: linear-gradient(180deg, var(--li-bg) 0%, #E3EFFB 100%);
+  padding: 60px 24px;
+}
+.pricing-inner {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+.pricing-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--li-red), #991010);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.pricing-card {
+  background: white;
+  border: 2px solid var(--li-blue);
+  border-radius: 16px;
+  padding: 40px 32px;
+  box-shadow: var(--shadow-lg);
+}
+.pricing-card h3 {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.pricing-card .price-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.pricing-card .price-old {
+  font-size: 24px;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+.pricing-card .price-new {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--li-blue);
+}
+.pricing-subtitle {
+  font-size: 14px;
+  color: var(--li-text-secondary);
+  margin-bottom: 24px;
+}
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 28px;
+}
+.pricing-features li {
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pricing-features li .check { color: var(--li-green); font-weight: 700; }
+.pricing-features li.bonus {
+  color: var(--li-blue);
+  font-weight: 700;
+}
+.pricing-guarantees {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.pricing-guarantees span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--li-text-secondary);
+}
+
+/* ── FAQ ── */
+.faq-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.faq-item {
+  border-bottom: 1px solid var(--li-border);
+}
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font);
+  color: var(--li-text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-question::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--li-blue);
+  transition: transform 0.2s;
+}
+.faq-question.active::after {
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-answer p {
+  padding: 0 0 20px;
+  font-size: 14px;
+  color: var(--li-text-secondary);
+  line-height: 1.7;
+}
+
+/* ── FINAL CTA ── */
+.final-cta {
+  background: linear-gradient(135deg, var(--li-blue-deeper), var(--li-blue-dark));
+  color: white;
+  text-align: center;
+  padding: 60px 24px;
+}
+.final-cta h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.final-cta p {
+  color: rgba(255,255,255,0.7);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+.final-cta .cta-btn {
+  background: white;
+  color: var(--li-blue-dark);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.final-cta .cta-btn:hover {
+  background: var(--li-blue-pale);
+}
+.final-cta .guarantee-text {
+  margin-top: 12px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: white;
+  border-top: 1px solid var(--li-border);
+  text-align: center;
+  padding: 32px 24px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--li-blue);
+  margin-bottom: 8px;
+}
+.footer p {
+  font-size: 13px;
+  color: var(--li-text-secondary);
+}
+.footer-badges {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* ── STICKY BOTTOM BAR ── */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--li-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+.sticky-bar.visible { transform: translateY(0); }
+.sticky-bar .price-old {
+  font-size: 16px;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+.sticky-bar .price-new {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--li-blue);
+}
+.sticky-bar .cta-btn {
+  font-size: 15px;
+  padding: 12px 28px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .navbar { padding: 10px 16px; }
+  .nav-brand span { display: none; }
+  .top-banner { font-size: 12px; padding: 8px 12px; }
+  .hero { padding: 40px 16px 30px; }
+  .section { padding: 40px 16px; }
+  .sticky-bar { gap: 10px; padding: 10px 16px; }
+  .sticky-bar .price-old { font-size: 14px; }
+  .sticky-bar .price-new { font-size: 18px; }
+  .sticky-bar .cta-btn { font-size: 13px; padding: 10px 18px; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  <span class="fire">🔥</span>
+  ONE-TIME Launch Offer
+  <span class="countdown" id="topCountdown">--:--:--</span>
+  <span class="spots">Only <strong id="spotsCount">19</strong> spots left</span>
+</div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a class="nav-brand" href="#">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="4" fill="#0A66C2"/>
+      <text x="5" y="21" font-size="18" font-weight="900" fill="white" font-family="Arial">in</text>
+    </svg>
+    <span>LeadFlow System</span>
+  </a>
+  <button class="nav-cta" onclick="scrollToPricing()">Get the System →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Limited Launch — Price Disappears Forever</div>
+  <h1 class="animate-in">The Complete <span>LinkedIn Lead Magnet &amp; Inbound Funnel</span> System</h1>
+  <p class="animate-in delay-1">Turn your LinkedIn profile into a 24/7 lead generation machine — with proven templates, funnel blueprints, and swipe files that attract, nurture, and convert high-ticket clients on autopilot.</p>
+  <div class="hero-bonus animate-in delay-2">⭐ + Free 1:1 Strategy Call Included</div>
+  <div class="hero-price animate-in delay-2">
+    <span class="old">$197</span>
+    <span class="new">$47</span>
+    <span class="save">SAVE 76%</span>
+  </div>
+  <a class="cta-btn animate-in delay-3" onclick="scrollToPricing()">⚡ Get Instant Access — $47</a>
+  <br>
+  <a class="cta-btn-secondary" href="#free-resources">🎁 Free Resources ↓</a>
+  <div class="payment-icons">
+    VISA · Mastercard · Apple Pay · Google Pay · Klarna
+  </div>
+  <div class="social-proof">
+    <div class="avatar-stack">
+      <div class="avatar a1">S</div>
+      <div class="avatar a2">J</div>
+      <div class="avatar a3">M</div>
+      <div class="avatar a4">K</div>
+      <div class="avatar a5">R</div>
+    </div>
+    <span class="social-proof-text"><strong>240+</strong> professionals already using the system</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="num">50+</div>
+    <div class="label">Templates</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">12</div>
+    <div class="label">Funnel Types</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">10x</div>
+    <div class="label">More Leads</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">30 min</div>
+    <div class="label">Setup</div>
+  </div>
+</div>
+
+<!-- TERMINAL DEMO -->
+<div class="terminal-section">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="terminal-dot r"></div>
+      <div class="terminal-dot y"></div>
+      <div class="terminal-dot g"></div>
+      <span class="terminal-title">LeadFlow System</span>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-line">
+        <span class="terminal-prompt">→ </span>
+        <span class="terminal-cmd">Deploy lead-magnet-funnel --niche "B2B SaaS"</span>
+      </div>
+      <div class="terminal-line"><span class="terminal-ok">✓ Lead magnet template selected: ROI Calculator PDF</span></div>
+      <div class="terminal-line">&nbsp;</div>
+      <div class="terminal-line">
+        <span class="terminal-prompt">→ </span>
+        <span class="terminal-cmd">Activate nurture-sequence --type "5-email-drip"</span>
+      </div>
+      <div class="terminal-line"><span class="terminal-ok">✓ Email sequence loaded with 5 high-converting templates</span></div>
+      <div class="terminal-line">&nbsp;</div>
+      <div class="terminal-line">
+        <span class="terminal-prompt">→ </span>
+        <span class="terminal-cmd">Launch linkedin-content-calendar --weeks 4</span>
+      </div>
+      <div class="terminal-line"><span class="terminal-ok">✓ 28-day content plan generated with CTA hooks</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS / TRUST -->
+<div class="logos-section">
+  Frameworks &amp; platforms supported in our system
+  <div class="logo-row">
+    <span class="logo-item">LinkedIn</span>
+    <span class="logo-item">ConvertKit</span>
+    <span class="logo-item">Mailchimp</span>
+    <span class="logo-item">HubSpot</span>
+    <span class="logo-item">Notion</span>
+    <span class="logo-item">Zapier</span>
+    <span class="logo-item">Calendly</span>
+  </div>
+</div>
+
+<!-- COMPARISON -->
+<section class="section">
+  <div class="section-label">Why This System</div>
+  <h2>Stop Guessing. <span>Start Converting.</span></h2>
+  <p class="section-sub">Most LinkedIn users post without strategy. Our system gives you the full inbound funnel — from first impression to signed client.</p>
+  <a class="cta-btn" style="display:block;text-align:center;max-width:380px;margin:0 auto 32px" onclick="scrollToPricing()">⚡ Unlock the Full System →</a>
+  <div class="comparison">
+    <div class="comp-card negative">
+      <div class="comp-icon">❌</div>
+      <h3>Without the System</h3>
+      <p>Random posting. No lead magnet. Crickets in your inbox. Zero inbound calls.</p>
+    </div>
+    <div class="comp-card positive">
+      <div class="comp-icon">⚡</div>
+      <h3>With the System</h3>
+      <p>Strategic content. Irresistible lead magnets. Automated nurture. Booked calls on repeat.</p>
+    </div>
+    <div class="comp-card highlight">
+      <div class="comp-icon">🚀</div>
+      <h3>Built by Practitioners</h3>
+      <p>Battle-tested across 200+ client campaigns. Real results, not theory.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<section class="section" style="padding-top:0">
+  <div class="section-label">What's Inside</div>
+  <h2>50+ Templates Across <span>Every Funnel Stage</span></h2>
+  <p class="section-sub">From LinkedIn profile optimization to closed deals — every step is covered.</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧲</div>
+      <h3>Lead Magnet Templates</h3>
+      <p>PDFs, checklists, calculators, mini-courses, swipe files — ready to customize and deploy.</p>
+      <span class="feature-count">✓ 15+ templates</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <h3>LinkedIn Content System</h3>
+      <p>Post templates, hooks, carousels, storytelling frameworks, and a 30-day content calendar.</p>
+      <span class="feature-count">✓ 12+ frameworks</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📧</div>
+      <h3>Email Nurture Sequences</h3>
+      <p>Welcome series, drip campaigns, re-engagement flows — all pre-written and proven.</p>
+      <span class="feature-count">✓ 8 sequences</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Profile Optimization</h3>
+      <p>Headline formulas, About section templates, Featured section strategy, banner design guides.</p>
+      <span class="feature-count">✓ 10 templates</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Funnel Blueprints</h3>
+      <p>Complete funnel maps for consultants, coaches, agencies, and SaaS — from awareness to close.</p>
+      <span class="feature-count">✓ 12 blueprints</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>DM &amp; Outreach Scripts</h3>
+      <p>Connection requests, follow-ups, warm intros, and call-booking scripts that don't feel salesy.</p>
+      <span class="feature-count">✓ 10+ scripts</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Analytics &amp; Tracking</h3>
+      <p>KPI dashboards, conversion tracking templates, and weekly review frameworks.</p>
+      <span class="feature-count">✓ 6 dashboards</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3>Automation Playbooks</h3>
+      <p>Zapier/Make workflows, auto-responders, CRM integrations, and lead scoring systems.</p>
+      <span class="feature-count">✓ 8 playbooks</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <h3>Case Study Builders</h3>
+      <p>Social proof templates, testimonial request scripts, and results-showcase frameworks.</p>
+      <span class="feature-count">✓ 5 builders</span>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section" style="padding-top:0">
+  <div class="section-label">How It Works</div>
+  <h2>Generating Leads in <span>Under 30 Minutes</span></h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Purchase</h3>
+      <p>Secure checkout. Instant access to the full template library.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Customize</h3>
+      <p>Pick your niche. Fill in the templates. Deploy your lead magnet.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Launch &amp; Convert</h3>
+      <p>Post strategic content. Capture leads. Nurture and close — on autopilot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="padding-top:0">
+  <div class="section-label">Real Results</div>
+  <h2>Professionals <span>Close More Deals</span></h2>
+  <div class="testimonials">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Booked 14 discovery calls in my first month using the lead magnet templates. ROI was instant."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:var(--li-blue)">S</div>
+        <div>
+          <div class="testimonial-name">Sarah K.</div>
+          <div class="testimonial-role">B2B Consultant</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The email nurture sequences alone are worth 10x the price. My close rate jumped 40%."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#7C3AED">J</div>
+        <div>
+          <div class="testimonial-name">James L.</div>
+          <div class="testimonial-role">Agency Owner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Finally a system that connects LinkedIn content to actual revenue. Signed 3 clients in week two."</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:var(--li-green)">M</div>
+        <div>
+          <div class="testimonial-name">Maria T.</div>
+          <div class="testimonial-role">Executive Coach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW -->
+<section class="section" style="padding-top:0">
+  <div class="section-label">Try Before You Buy</div>
+  <h2>Preview 3 Templates — <span>Free</span></h2>
+  <p class="section-sub">See exactly what you get. These are real outputs from the system.</p>
+  <div class="preview-cards">
+    <div class="preview-card">
+      <div class="preview-label">Template #1</div>
+      <div class="preview-body">
+        <div class="preview-cmd">→ Lead Magnet: "The 5-Point LinkedIn Audit Checklist"</div>
+        <div class="preview-out">✓ Loaded — 1-page PDF template with headline, body copy, CTA, and design specs...</div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label">Template #2</div>
+      <div class="preview-body">
+        <div class="preview-cmd">→ Nurture Sequence: "5-Day Welcome Drip"</div>
+        <div class="preview-out">✓ Loaded — 5 emails with subject lines, body copy, CTAs, and send timing...</div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label">Template #3</div>
+      <div class="preview-body">
+        <div class="preview-cmd">→ Content Framework: "Authority Post Formula"</div>
+        <div class="preview-out">✓ Loaded — Hook → Story → Insight → CTA structure with 10 fill-in examples...</div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--li-text-secondary)">This is what you get with <strong>50+ more templates</strong></p>
+  <div style="text-align:center;margin-top:16px">
+    <a class="cta-btn" onclick="scrollToPricing()">⚡ Unlock the Full System →</a>
+  </div>
+</section>
+
+<!-- FREE RESOURCES -->
+<section class="section" style="padding-top:0" id="free-resources">
+  <div class="section-label">Free Resources</div>
+  <h2>Start Learning <span>Right Now</span></h2>
+  <p class="section-sub">Grab these free tools and resources. No signup required. No strings attached.</p>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-badge">📄 PDF Download</div>
+      <h3>LinkedIn Profile Cheat Sheet</h3>
+      <p>Headline formulas, banner dimensions, About section templates, and the top mistakes to avoid. 3 pages of pure value.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-badge">📋 Template</div>
+      <h3>30-Day Content Calendar</h3>
+      <p>A full month of LinkedIn post ideas organized by theme — thought leadership, storytelling, social proof, and CTAs.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-badge">📧 Swipe File</div>
+      <h3>5 DM Scripts That Book Calls</h3>
+      <p>Connection request messages and follow-up sequences that feel natural and convert strangers into prospects.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-badge">⚡ Guide</div>
+      <h3>Lead Magnet Ideas by Niche</h3>
+      <p>20 proven lead magnet concepts for consultants, coaches, agencies, and SaaS founders. Pick one and launch today.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label">One-Time Launch Offer</div>
+  <h2 style="text-align:center;font-size:clamp(26px,4vw,40px);font-weight:900;margin-bottom:8px">This Price <span style="color:var(--li-blue)">Won't Last</span></h2>
+  <p class="section-sub">Timer hits zero, price goes up permanently.</p>
+  <div class="pricing-inner">
+    <div class="pricing-timer">🔥 EXPIRES IN <span id="pricingCountdown" style="font-family:var(--mono)">--:--:--</span></div>
+    <p style="font-size:13px;color:var(--li-text-secondary);margin-bottom:20px">Full System goes from <strong>$47 → $197</strong> after launch.</p>
+    <div class="pricing-card">
+      <h3>Full LeadFlow System</h3>
+      <div class="price-row">
+        <span class="price-old">$197</span>
+        <span class="price-new">$47</span>
+      </div>
+      <p class="pricing-subtitle">That's less than a business lunch — for lifetime leads</p>
+      <p style="font-size:13px;color:var(--li-text-secondary);margin-bottom:20px">One-time · Lifetime Access</p>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> All 50+ Templates &amp; Frameworks</li>
+        <li><span class="check">✓</span> 12 Complete Funnel Blueprints</li>
+        <li><span class="check">✓</span> Email Nurture Sequences</li>
+        <li><span class="check">✓</span> DM &amp; Outreach Scripts</li>
+        <li><span class="check">✓</span> Priority Support</li>
+        <li><span class="check">✓</span> Lifetime Updates</li>
+        <li><span class="check">✓</span> Bonus: Automation Playbook</li>
+        <li class="bonus">⭐ BONUS: Free 1:1 Strategy Call</li>
+      </ul>
+      <a class="cta-btn" style="width:100%;justify-content:center" onclick="scrollToPricing()">⚡ Get the Full System — $47</a>
+      <div class="payment-icons" style="margin-top:16px">
+        VISA · Mastercard · Apple Pay · Google Pay · Klarna
+      </div>
+      <p style="text-align:center;margin-top:12px;font-size:13px;color:var(--li-text-secondary)">Only <strong id="spotsCount2">19</strong> spots left</p>
+    </div>
+    <div class="pricing-guarantees">
+      <span>🛡 14-Day Money-Back</span>
+      <span>🔒 Secure Checkout</span>
+      <span>⚡ Instant Delivery</span>
+      <span>∞ Lifetime Updates</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-label">FAQ</div>
+  <h2>Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What exactly is the LeadFlow System?</button>
+      <div class="faq-answer"><p>It's a complete library of templates, frameworks, and blueprints for turning your LinkedIn presence into a predictable lead generation machine — from profile optimization to automated nurture sequences and closed deals.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What formats are the templates in?</button>
+      <div class="faq-answer"><p>You'll get a mix of Google Docs, Notion templates, PDF swipe files, and email copy — all ready to customize and deploy in under 30 minutes.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is this really a one-time payment?</button>
+      <div class="faq-answer"><p>Yes. Pay once, own forever. No subscriptions. Lifetime updates included. The launch price of $47 is a one-time charge.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Do I need LinkedIn Premium?</button>
+      <div class="faq-answer"><p>No. Everything in the system works with a free LinkedIn account. Premium can help with analytics, but it's not required.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What if I'm not satisfied?</button>
+      <div class="faq-answer"><p>14-day money-back guarantee. Just send us a message and you'll get an immediate refund, no questions asked.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is the price really going up?</button>
+      <div class="faq-answer"><p>Yes. After the countdown expires, the price increases from $47 to $197. No extensions, no exceptions.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is this really worth $47?</button>
+      <div class="faq-answer"><p>At $47 for 50+ templates and 12 funnel blueprints, that's less than $1 per template. A single LinkedIn ghostwriter costs $2,000+/month. A lead generation consultant charges $3,000-$10,000 per project. One booked client call from this system pays for it 10x over.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p style="font-size:13px;opacity:0.7;margin-bottom:8px">🔥 Closing in <span id="finalCountdown" style="font-family:var(--mono)">--:--:--</span></p>
+  <h2>Do Not Miss This. Generate Leads on Autopilot.</h2>
+  <p>240+ professionals already using it. Lock in lifetime access now.</p>
+  <div class="hero-price" style="margin-bottom:20px">
+    <span class="old" style="color:rgba(255,255,255,0.5)">$197</span>
+    <span class="new" style="color:white">$47</span>
+  </div>
+  <a class="cta-btn" onclick="scrollToPricing()">⚡ Get the Full System — $47</a>
+  <p class="guarantee-text">🛡 14-Day Money-Back — Zero Risk</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="4" fill="#0A66C2"/>
+      <text x="5" y="21" font-size="18" font-weight="900" fill="white" font-family="Arial">in</text>
+    </svg>
+    LeadFlow System
+  </div>
+  <p>© 2026 LeadFlow System. All rights reserved.</p>
+  <div class="footer-badges">
+    <span>🔒 SSL Secured</span>
+    <span>💳 Secure Checkout</span>
+    <span>⚡ Instant Delivery</span>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="price-old">$197</span>
+  <span class="price-new">$47</span>
+  <a class="cta-btn" onclick="scrollToPricing()">⚡ Get Instant Access</a>
+</div>
+
+<script>
+// ── COUNTDOWN TIMER ──
+function startCountdown() {
+  let stored = sessionStorage.getItem('countdownEnd');
+  let end;
+  if (stored) {
+    end = parseInt(stored);
+  } else {
+    end = Date.now() + 3 * 60 * 60 * 1000 + 47 * 60 * 1000 + 23 * 1000;
+    sessionStorage.setItem('countdownEnd', end);
+  }
+
+  function update() {
+    const diff = Math.max(0, end - Date.now());
+    const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    const str = `${h}:${m}:${s}`;
+    document.getElementById('topCountdown').textContent = str;
+    document.getElementById('pricingCountdown').textContent = str;
+    document.getElementById('finalCountdown').textContent = str;
+  }
+  update();
+  setInterval(update, 1000);
+}
+startCountdown();
+
+// ── STICKY BAR ──
+const stickyBar = document.getElementById('stickyBar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 600) {
+    stickyBar.classList.add('visible');
+  } else {
+    stickyBar.classList.remove('visible');
+  }
+});
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('active');
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.classList.remove('active');
+    q.nextElementSibling.style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    btn.classList.add('active');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+// ── SCROLL TO PRICING ──
+function scrollToPricing() {
+  document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── ANIMATE ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .comp-card, .testimonial-card, .step-card, .resource-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'all 0.5s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
